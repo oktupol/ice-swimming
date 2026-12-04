@@ -1,0 +1,149 @@
+@use 'viewports' as *;
+
+// The "Nächste Termine" panel at the top of the Eisbaden section
+// (partials/_workshop-termine.ejs). It is the one dark surface inside the
+// otherwise white content column, so it stands out without a new colour: the
+// navy of the logo's disc with the mode's ice blues as accents. White text
+// stays >= 5.6:1 across the whole gradient.
+.workshop-termine {
+  margin: 1.5em 0 2.5em;
+  padding: 1.6em 1.1em 0.4em;
+  border-radius: 0.8em;
+  background: linear-gradient(160deg, var(--dark-1-color), var(--dark-2-color));
+  color: #fff;
+  box-shadow: 0 0.6em 1.6em rgba(0, 40, 100, 0.25);
+
+  @include medium {
+    padding: 2em 2em 0.6em;
+  }
+
+  h3,
+  h4 {
+    margin: 0;
+    color: #fff;
+  }
+
+  h3 {
+    font-size: 1.8em;
+  }
+
+  h4 {
+    margin-top: 1.8em;
+    font-size: 1.2em;
+  }
+
+  p.workshop-intro,
+  p.workshop-keine-termine {
+    margin: 0.6em 0 0;
+    text-align: left;
+  }
+
+  // The generic `main a` hover colour is --dark-2-color, the panel's own
+  // background — it would make the link vanish.
+  .workshop-keine-termine a {
+    text-decoration-color: currentColor;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--bright-1-color);
+    }
+  }
+
+  // The ring of the button is --dark-2-color in Eisbaden mode, invisible on
+  // the panel; white keeps it >= 3:1 here.
+  .cta a {
+    font-weight: bold;
+
+    &:hover,
+    &:focus-visible {
+      box-shadow: 0 0 0 3px #fff;
+    }
+  }
+}
+
+.workshop-kicker {
+  margin: 0 0 0.2em;
+  font-size: 0.8em;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bright-1-color);
+}
+
+// Calendar-sheet tiles, one per date.
+.workshop-daten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em;
+  margin: 1.4em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.workshop-datum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 9em;
+  padding: 0.7em 1.2em 0.8em;
+  border-radius: 0.5em;
+  background: #fff;
+  color: var(--dark-1-color);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.workshop-datum-tage {
+  font-family: var(--font-display);
+  font-size: 2em;
+}
+
+.workshop-datum-monat {
+  font-weight: bold;
+}
+
+.workshop-datum-wochentage {
+  margin-top: 0.3em;
+  padding: 0.1em 0.7em;
+  border-radius: 1em;
+  background: var(--bright-1-color);
+  font-size: 0.85em;
+}
+
+.workshop-leistungen {
+  display: grid;
+  gap: 0.4em 1.5em;
+  margin-top: 0.4em;
+
+  @include medium {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    margin: 0.35em 0;
+    padding-left: 1.4em;
+
+    &::before {
+      content: '\2713';
+      position: absolute;
+      left: 0;
+      color: var(--bright-1-color);
+      font-weight: bold;
+    }
+  }
+
+  p.workshop-leistungen-titel {
+    margin: 0.8em 0 0.2em;
+    padding-bottom: 0.2em;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    font-weight: bold;
+    text-align: left;
+    color: var(--bright-1-color);
+  }
+}
