@@ -1,0 +1,99 @@
+<%#
+    Next weekend workshops (Fr–So) at the Hotel Terrassenhof, shown prominently at the top of the
+    Eisbaden section. Dates and inclusions are taken from the hotel's offer page
+    (https://www.terrassenhof.de/angebotearrangements/eisbaden) — keep them in step with it.
+
+    To add a date, append it to `termine` (ISO dates, start = Friday). Dates whose last day lies
+    before the *build* date are dropped, so a past workshop disappears with the next deploy — not
+    on its own. With no date left, the block says new dates are coming instead.
+%><%
+    const termine = [
+        { start: '2026-10-30', ende: '2026-11-01' },
+        { start: '2026-12-18', ende: '2026-12-20' },
+    ];
+
+    const monate = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August',
+        'September', 'Oktober', 'November', 'Dezember'];
+    const tage = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+    const datum = (iso) => new Date(iso + 'T00:00:00Z');
+    const zweistellig = (n) => String(n).padStart(2, '0');
+
+    const heute = new Date().toISOString().slice(0, 10);
+    const kommende = termine
+        .filter((t) => t.ende >= heute)
+        .sort((a, b) => a.start.localeCompare(b.start))
+        .map((t) => {
+            const s = datum(t.start);
+            const e = datum(t.ende);
+            const gleicherMonat = s.getUTCMonth() === e.getUTCMonth();
+            return {
+                ...t,
+                tage: gleicherMonat
+                    ? `${s.getUTCDate()}.–${e.getUTCDate()}.`
+                    : `${s.getUTCDate()}.${zweistellig(s.getUTCMonth() + 1)}.–${e.getUTCDate()}.${zweistellig(e.getUTCMonth() + 1)}.`,
+                monat: gleicherMonat
+                    ? `${monate[s.getUTCMonth()]} ${e.getUTCFullYear()}`
+                    : `${monate[s.getUTCMonth()]}/${monate[e.getUTCMonth()]} ${e.getUTCFullYear()}`,
+                wochentage: `${tage[s.getUTCDay()]} – ${tage[e.getUTCDay()]}`,
+                lang: `${s.getUTCDate()}. ${monate[s.getUTCMonth()]} bis ${e.getUTCDate()}. ${monate[e.getUTCMonth()]} ${e.getUTCFullYear()}`,
+            };
+        });
+%>
+<div class="workshop-termine">
+    <p class="workshop-kicker">Wochenend-Workshop am Tegernsee</p>
+    <h3>Nächste Termine</h3>
+    <p class="workshop-intro">
+        Von Freitag bis Sonntag im Hotel Terrassenhof in Bad Wiessee: drei Sessions im Eiswasser,
+        dazu Wissen, Yoga und Erholung – mit Übernachtung und Halbpension.
+    </p>
+
+    <% if (kommende.length) { %>
+    <ul class="workshop-daten">
+        <% kommende.forEach((t) => { %>
+        <li class="workshop-datum">
+            <span class="sr-only"><%= t.lang %></span>
+            <span class="workshop-datum-tage" aria-hidden="true"><time datetime="<%= t.start %>"><%= t.tage %></time></span>
+            <span class="workshop-datum-monat" aria-hidden="true"><%= t.monat %></span>
+            <span class="workshop-datum-wochentage" aria-hidden="true"><%= t.wochentage %></span>
+        </li>
+        <% }) %>
+    </ul>
+    <% } else { %>
+    <p class="workshop-keine-termine">
+        Die nächsten Termine stehen bald fest. Schreib mir gern eine
+        <a href="mailto:kontakt@aqualign.de">E-Mail</a>, dann sage ich dir Bescheid.
+    </p>
+    <% } %>
+
+    <h4>Im Workshop enthalten</h4>
+    <div class="workshop-leistungen">
+        <div>
+            <p class="workshop-leistungen-titel">Im Eis</p>
+            <ul>
+                <li>Drei Eisbade-Sessions mit Franziska Partheymüller</li>
+                <li>Theorie zu Atmung, Technik und Sicherheit</li>
+                <li>Eisschwimm-Zertifikat zum Abschluss</li>
+            </ul>
+        </div>
+        <div>
+            <p class="workshop-leistungen-titel">Zum Aufwärmen</p>
+            <ul>
+                <li>Zwei Yoga-Stunden mit Nadine Appelt</li>
+                <li>Spa-Bereich mit Schwimmbad und Sauna</li>
+            </ul>
+        </div>
+        <div>
+            <p class="workshop-leistungen-titel">Im Hotel</p>
+            <ul>
+                <li>Zwei Übernachtungen mit Frühstück</li>
+                <li>Zweimal saisonales 3-Gang-Abendmenü</li>
+            </ul>
+        </div>
+    </div>
+
+    <% if (kommende.length) { %>
+    <p class="cta">
+        <a href="https://www.terrassenhof.de/angebotearrangements/eisbaden">Platz im Hotel sichern</a>
+    </p>
+    <% } %>
+</div>
