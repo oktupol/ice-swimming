@@ -147,3 +147,16 @@
     color: var(--bright-1-color);
   }
 }
+
+// The single-day offer, set apart from the weekend above by a rule: it is
+// booked differently (by e-mail, not through the hotel).
+.workshop-tag {
+  margin-top: 0.8em;
+  padding-top: 0.4em;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+
+  p:not(.cta) {
+    margin: 0.6em 0 0;
+    text-align: left;
+  }
+}

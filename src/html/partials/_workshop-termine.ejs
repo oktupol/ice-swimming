@@ -1,30 +1,45 @@
 <%#
-    Next weekend workshops (Fr–So) at the Hotel Terrassenhof, shown prominently at the top of the
-    Eisbaden section. Dates and inclusions are taken from the hotel's offer page
+    Next workshops at the Hotel Terrassenhof, shown prominently at the top of the Eisbaden section:
+    the weekend workshops (Fr–So, booked through the hotel) and single-day workshops (booked by
+    e-mail). The weekend dates and inclusions are taken from the hotel's offer page
     (https://www.terrassenhof.de/angebotearrangements/eisbaden) — keep them in step with it.
 
-    To add a date, append it to `termine` (ISO dates, start = Friday). Dates whose last day lies
-    before the *build* date are dropped, so a past workshop disappears with the next deploy — not
-    on its own. With no date left, the block says new dates are coming instead.
+    To add a date, append it to `wochenenden` (ISO dates, start = Friday) or `tagesWorkshops`
+    (start = ende). Dates whose last day lies before the *build* date are dropped, so a past
+    workshop disappears with the next deploy — not on its own. With no weekend left, the block
+    says new dates are coming instead; with no single day left, that part is omitted.
 %><%
-    const termine = [
+    const wochenenden = [
         { start: '2026-10-30', ende: '2026-11-01' },
         { start: '2026-12-18', ende: '2026-12-20' },
+    ];
+    const tagesWorkshops = [
+        { start: '2026-12-19', ende: '2026-12-19' },
     ];
 
     const monate = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August',
         'September', 'Oktober', 'November', 'Dezember'];
     const tage = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+    const tageLang = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
     const datum = (iso) => new Date(iso + 'T00:00:00Z');
     const zweistellig = (n) => String(n).padStart(2, '0');
 
     const heute = new Date().toISOString().slice(0, 10);
-    const kommende = termine
+    const aufbereiten = (liste) => liste
         .filter((t) => t.ende >= heute)
         .sort((a, b) => a.start.localeCompare(b.start))
         .map((t) => {
             const s = datum(t.start);
             const e = datum(t.ende);
+            if (t.start === t.ende) {
+                return {
+                    ...t,
+                    tage: `${s.getUTCDate()}.`,
+                    monat: `${monate[s.getUTCMonth()]} ${s.getUTCFullYear()}`,
+                    wochentage: tageLang[s.getUTCDay()],
+                    lang: `${tageLang[s.getUTCDay()]}, ${s.getUTCDate()}. ${monate[s.getUTCMonth()]} ${s.getUTCFullYear()}`,
+                };
+            }
             const gleicherMonat = s.getUTCMonth() === e.getUTCMonth();
             return {
                 ...t,
@@ -38,6 +53,8 @@
                 lang: `${s.getUTCDate()}. ${monate[s.getUTCMonth()]} bis ${e.getUTCDate()}. ${monate[e.getUTCMonth()]} ${e.getUTCFullYear()}`,
             };
         });
+    const kommende = aufbereiten(wochenenden);
+    const kommendeTage = aufbereiten(tagesWorkshops);
 %>
 <div class="workshop-termine">
     <p class="workshop-kicker">Wochenend-Workshop am Tegernsee</p>
@@ -95,5 +112,29 @@
     <p class="cta">
         <a href="https://www.terrassenhof.de/angebotearrangements/eisbaden">Platz im Hotel sichern</a>
     </p>
+    <% } %>
+
+    <% if (kommendeTage.length) { %>
+    <div class="workshop-tag">
+        <h4>Lieber nur einen Tag?</h4>
+        <p>
+            Den Einstieg ins Eiswasser gibt es auch als Ein-Tages-Workshop, ohne Übernachtung.
+            Du meldest dich direkt bei mir per E-Mail an; den Eintritt in den Day Spa buchst du im
+            Hotel, denn Sauna oder warmes Wasser nach dem Eis gehört dazu.
+        </p>
+        <ul class="workshop-daten">
+            <% kommendeTage.forEach((t) => { %>
+        <li class="workshop-datum">
+            <span class="sr-only"><%= t.lang %></span>
+            <span class="workshop-datum-tage" aria-hidden="true"><time datetime="<%= t.start %>"><%= t.tage %></time></span>
+            <span class="workshop-datum-monat" aria-hidden="true"><%= t.monat %></span>
+            <span class="workshop-datum-wochentage" aria-hidden="true"><%= t.wochentage %></span>
+        </li>
+            <% }) %>
+        </ul>
+        <p class="cta">
+            <a href="mailto:kontakt@aqualign.de?subject=<%= encodeURIComponent(`Tages-Workshop am ${kommendeTage[0].lang}`) %>"><span class="nowrap">Tages-Workshop</span> per <span class="nowrap">E-Mail</span> anfragen</a>
+        </p>
+    </div>
     <% } %>
 </div>
