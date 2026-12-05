@@ -8,7 +8,7 @@ Am Kramerberg 26
 
 ### Kontakt
 
-E-Mail: [kontakt@aqualign.de](mailto:kontakt@aqualign.de)
+E-Mail: [franziska@aqualign.de](mailto:franziska@aqualign.de)
 
 ### Verantwortlich für den Inhalt nach §&nbsp;55 Abs.&nbsp;2 RStV
 
