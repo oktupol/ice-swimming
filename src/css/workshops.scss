@@ -1,11 +1,11 @@
 @use 'viewports' as *;
 
 // The "Nächste Termine" panel at the top of the Eisbaden section
-// (partials/_workshop-termine.ejs). It is the one dark surface inside the
+// (partials/_workshop-schedule.ejs). It is the one dark surface inside the
 // otherwise white content column, so it stands out without a new colour: the
 // navy of the logo's disc with the mode's ice blues as accents. White text
 // stays >= 5.6:1 across the whole gradient.
-.workshop-termine {
+.workshop-schedule {
   margin: 1.5em 0 2.5em;
   padding: 1.6em 1.1em 0.4em;
   border-radius: 0.8em;
@@ -33,14 +33,14 @@
   }
 
   p.workshop-intro,
-  p.workshop-keine-termine {
+  p.workshop-no-dates {
     margin: 0.6em 0 0;
     text-align: left;
   }
 
   // The generic `main a` hover colour is --dark-2-color, the panel's own
   // background — it would make the link vanish.
-  .workshop-keine-termine a {
+  .workshop-no-dates a {
     text-decoration-color: currentColor;
 
     &:hover,
@@ -70,7 +70,7 @@
 }
 
 // Calendar-sheet tiles, one per date.
-.workshop-daten {
+.workshop-dates {
   display: flex;
   flex-wrap: wrap;
   gap: 0.8em;
@@ -79,7 +79,7 @@
   list-style: none;
 }
 
-.workshop-datum {
+.workshop-date {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -92,16 +92,16 @@
   line-height: 1.2;
 }
 
-.workshop-datum-tage {
+.workshop-date-days {
   font-family: var(--font-display);
   font-size: 2em;
 }
 
-.workshop-datum-monat {
+.workshop-date-month {
   font-weight: bold;
 }
 
-.workshop-datum-wochentage {
+.workshop-date-weekdays {
   margin-top: 0.3em;
   padding: 0.1em 0.7em;
   border-radius: 1em;
@@ -109,7 +109,7 @@
   font-size: 0.85em;
 }
 
-.workshop-leistungen {
+.workshop-inclusions {
   display: grid;
   gap: 0.4em 1.5em;
   margin-top: 0.4em;
@@ -138,7 +138,7 @@
     }
   }
 
-  p.workshop-leistungen-titel {
+  p.workshop-inclusions-title {
     margin: 0.8em 0 0.2em;
     padding-bottom: 0.2em;
     border-bottom: 1px solid rgba(255, 255, 255, 0.35);
@@ -150,7 +150,7 @@
 
 // The single-day offer, set apart from the weekend above by a rule: it is
 // booked differently (by e-mail, not through the hotel).
-.workshop-tag {
+.workshop-single-day {
   margin-top: 0.8em;
   padding-top: 0.4em;
   border-top: 1px solid rgba(255, 255, 255, 0.35);
