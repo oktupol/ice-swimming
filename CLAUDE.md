@@ -73,6 +73,8 @@ crawlable.
 otherwise the noindex header follows the custom domain and silently deindexes the live site.
 
 All user-facing content is **German** (`<html lang="de">`); keep new copy, `alt` text, and ARIA labels in German.
+The code itself is **English** — JS identifiers and comments (including the logic inside `.ejs`
+templates), SCSS class names and code file names. German belongs only in what is rendered.
 
 ### Build pipeline
 
@@ -128,6 +130,11 @@ The site has a toggle switch that switches between a **Schwimmtraining** (`warm`
 - **SCSS**: use the mobile-first `@include xsmall/small/medium/large` mixins from `viewports.scss` (401/451/601/801 px) (`@use 'viewports' as *;`) rather than raw media queries. New stylesheets must be registered in `_index.scss`.
 - **Layout classes** for content: `.image-aside` (optionally `.right`) for text wrapped beside an image, `.gallery` for a horizontally scroll-snapping row of images, `.cta` for a call-to-action button, `.mode-crosslink` for the link over to the other mode.
 - **Content** lives as Markdown fragments in `src/content/`, grouped per section (`eisbaden/`, `schwimmtraining/`) — prefer editing those over inlining prose into `.ejs`.
+- **Workshops** (Eisbaden section): dates and inclusions live in `partials/_workshop-schedule.ejs`,
+  the dark "Nächste Termine" panel at the top (how to add a date is in its header comment). The
+  single-day workshop is described twice — in that panel's "Lieber nur einen Tag?" box and in
+  `content/eisbaden/buchung-tages-workshop.md` under "Ort & Buchung" at the bottom of the
+  section — so when the copy changes, make clear which of the two is meant and keep them consistent.
 
 ### Pages
 
