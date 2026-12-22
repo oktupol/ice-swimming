@@ -144,6 +144,7 @@ The site has a toggle switch that switches between a **Schwimmtraining** (`warm`
 | `about-me.ejs` | `about-me.html` | "Über mich" — Franziska Partheymüller |
 | `about.ejs` | `about.html` | "Über Aqualign" — what the name means |
 | `imprint.ejs` | `imprint.html` | Legal imprint (Impressum) |
+| `privacy.ejs` | `privacy.html` | Privacy policy (Datenschutzerklärung), linked from the footer — update it when hosting, the mail provider, browser storage or third-party requests change |
 | `404.ejs` | `404.html` | Not-found page served by GitHub Pages; own `<head>`, no `_meta` |
 
 All pages except `index.ejs` use the `_compact-header` partial. Adding a page is just dropping an `.ejs` into `src/html/` — `webpack.config.js` picks up every file in that directory automatically.

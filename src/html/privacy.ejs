@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <title>Datenschutz &ndash; Aqualign Swim &amp; Ice</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <%- include('./partials/_meta', {
+        path: 'privacy.html',
+        ogTitle: 'Datenschutz – Aqualign Swim & Ice',
+        description: 'Datenschutzerklärung für aqualign.de: welche Daten beim Besuch der Website und bei einer Anfrage per E-Mail verarbeitet werden und welche Rechte du hast.'
+    }) %>
+    <link rel="icon" type="image/svg+xml" href="/public/Logo.svg" sizes="any"/>
+    <%- include('./partials/_hero-preload') %>
+</head>
+<body>
+<%- include('./partials/_initial-mode') %>
+
+<a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
+
+<%- include('./partials/_compact-header') %>
+
+<main id="main">
+    <section>
+        <%- md('../content/privacy.md') %>
+    </section>
+</main>
+
+<%- include('./partials/_footer') %>
+
+</body>
+</html>
