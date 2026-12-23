@@ -9,6 +9,7 @@
 const fs = require('fs');
 const path = require('path');
 const { parse } = require('node-html-parser');
+const redirects = require('../src/utils/redirects');
 
 const ROOT = path.resolve(__dirname, '..');
 const DIST_DIR = path.join(ROOT, 'dist');
@@ -19,6 +20,7 @@ const ORIGIN = 'https://aqualign.de';
 const NOT_FOUND_BASE = `${ORIGIN}/does/not/exist`;
 
 // The offer pages, and the @types each describes in its JSON-LD block (_json-ld.ejs).
+const EXPECTED_JSON_LD_TYPES = ['Person', 'WebSite', 'Service'];
 const OFFER_PAGES = ['schwimmtraining.html', 'eiswasser.html'];
 
 // The hero each offer page shows and preloads.
@@ -27,13 +29,10 @@ const OFFER_HEROES = {
     'eiswasser.html': '/public/hero-eisbaden.avif',
 };
 
-// The canonical path of a page. The offers are linked without extension, which GitHub Pages
-// resolves; index.html only redirects, by default to the Schwimmtraining.
-function canonicalPath(file) {
-    if (file === 'index.html') return 'schwimmtraining';
-    return OFFER_PAGES.includes(file) ? file.replace(/\.html$/, '') : file;
-}
-const EXPECTED_JSON_LD_TYPES = ['Person', 'WebSite', 'Service'];
+// The canonical path of a page: its name without extension, which GitHub Pages resolves.
+// index.html only redirects, by default to the Schwimmtraining.
+const canonicalPath = (file) =>
+    file === 'index.html' ? 'schwimmtraining' : file.replace(/\.html$/, '');
 
 /** @type {string[]} */
 const errors = [];
@@ -93,6 +92,14 @@ function checkLinks(file, doc, pages) {
         if (!fs.existsSync(target)) {
             fail(file, `${where}="${value}" resolves to ${url.pathname}, which is not in dist/`);
             continue;
+        }
+
+        // Pages have one address each: no extension, and no detour through a former address.
+        if (path.extname(url.pathname) === '.html') {
+            fail(file, `${where}="${value}" should link the page without .html`);
+        }
+        if (Object.hasOwn(redirects, path.basename(target, '.html'))) {
+            fail(file, `${where}="${value}" is a former address — see src/utils/redirects.js`);
         }
 
         // A fragment on a page link must name an element of that page.
@@ -211,6 +218,14 @@ function checkJsonLd(file, doc) {
     }
 }
 
+// A former address has to lead to an existing page, for browsers and for search engines.
+function checkRedirect(file, doc, target) {
+    const refresh = doc.querySelector('meta[http-equiv="refresh"]')?.getAttribute('content');
+    if (refresh !== `0; url=/${target}`) fail(file, `does not redirect to /${target}`);
+    const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute('href');
+    if (canonical !== `${ORIGIN}/${target}`) fail(file, `canonical is not ${ORIGIN}/${target}`);
+}
+
 // Cloudflare Pages deployments are previews and mirrors only and must never be indexed.
 function checkHeaders() {
     const headersFile = path.join(DIST_DIR, '_headers');
@@ -256,9 +271,17 @@ function main() {
         .sort();
     const pages = new Map(files.map((file) => [file, readPage(file)]));
 
+    for (const from of Object.keys(redirects)) {
+        if (!pages.has(`${from}.html`)) fail(`${from}.html`, 'missing — former address');
+    }
     for (const [file, doc] of pages) {
         checkDocument(file, doc);
         checkLinks(file, doc, pages);
+        const redirectTarget = redirects[path.basename(file, '.html')];
+        if (redirectTarget) {
+            checkRedirect(file, doc, redirectTarget);
+            continue;
+        }
         checkHeroPreloads(file, doc);
         checkMetadata(file, doc);
         checkJsonLd(file, doc);

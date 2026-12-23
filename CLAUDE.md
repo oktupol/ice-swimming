@@ -74,7 +74,8 @@ otherwise the noindex header follows the custom domain and silently deindexes th
 
 All user-facing content is **German** (`<html lang="de">`); keep new copy, `alt` text, and ARIA labels in German.
 The code itself is **English** — JS identifiers and comments (including the logic inside `.ejs`
-templates), SCSS class names and code file names. German belongs only in what is rendered.
+templates), SCSS class names and code file names. German belongs only in what is rendered — and in the names of
+the pages in `src/html/`, which are their URLs.
 
 ### Build pipeline
 
@@ -112,7 +113,7 @@ The two offer pages additionally carry a JSON-LD block (`Person`, `WebSite` and 
 The site has two offers, each a complete page of its own: **Schwimmtraining** (`/schwimmtraining`,
 deep-blue palette) and **Eisbaden** (`/eiswasser`, like its label on the switch; ice-blue palette). Both palettes are taken from
 the logo. GitHub Pages serves `/eiswasser` from `eiswasser.html`; the dev server and
-`serve-dist.js` imitate that. Link the offers without `.html`.
+`serve-dist.js` imitate that.
 
 - `/` (`index.ejs`) only redirects, by inline script: to the offer named in the hash (`/#eisbaden` — how the offers were addressed until December 2026, keep it), else the one last visited in this session, else Schwimmtraining. GitHub Pages has no server-side redirects. Its canonical is `/schwimmtraining`; its Open Graph tags are what link previews of the bare domain show
 - `offer-switch.js` switches **in place**: it fetches the other page in advance, and a click on any link to it swaps the `<section>` and the page-specific `<head>` tags, toggles `body.cold` and calls `history.pushState`. A real page load flickers. Without JS, or if the fetch failed, the links just work as links — so both pages must stay complete, and must not contain each other's content
@@ -146,14 +147,20 @@ the logo. GitHub Pages serves `/eiswasser` from `eiswasser.html`; the dev server
 
 ### Pages
 
+Pages have German addresses without extension (`/ueber-mich`), which GitHub Pages serves from the
+`.html` file of that name — so the `.ejs` file name *is* the URL and is German too. Always link them
+root-absolute and without `.html` (`check:dist` enforces it). When a page that has been live is
+renamed, add the old name to `src/utils/redirects.js`: the build then writes a redirecting page at the
+old address.
+
 | File | Output | Notes |
 |------|--------|-------|
 | `index.ejs` | `index.html` | Redirects to one of the two offer pages |
 | `schwimmtraining.ejs` | `schwimmtraining.html` | Techniktraining Schwimmen: full-height hero header with the switch, JSON-LD structured data |
 | `eiswasser.ejs` | `eiswasser.html` | Workshops Eisbaden & Eisschwimmen: same structure, `cold` palette |
-| `about-me.ejs` | `about-me.html` | "Über mich" — Franziska Partheymüller |
-| `about.ejs` | `about.html` | "Über Aqualign" — what the name means |
-| `imprint.ejs` | `imprint.html` | Legal imprint (Impressum) |
+| `ueber-mich.ejs` | `ueber-mich.html` | "Über mich" — Franziska Partheymüller |
+| `ueber-aqualign.ejs` | `ueber-aqualign.html` | "Über Aqualign" — what the name means |
+| `impressum.ejs` | `impressum.html` | Legal imprint (Impressum) |
 | `404.ejs` | `404.html` | Not-found page served by GitHub Pages; own `<head>`, no `_meta` |
 
 All pages except `index.ejs` and the two offer pages use the `_compact-header` partial. Adding a page is just dropping an `.ejs` into `src/html/` — `webpack.config.js` picks up every file in that directory automatically.

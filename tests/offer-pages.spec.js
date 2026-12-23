@@ -66,13 +66,13 @@ test('/ führt zum zuletzt gewählten Angebot', async ({ page }) => {
     await page.goto('/');
     await expectOffer(page, 'eiswasser');
 
-    await page.goto('/about.html');
+    await page.goto('/ueber-aqualign');
     // The logo link of the compact header.
     await page.locator('header h1 a').click();
     await expectOffer(page, 'eiswasser');
     // The redirect leaves no entry of its own that Back would bounce off.
     await page.goBack();
-    await expect(page).toHaveURL(/\/about\.html$/);
+    await expect(page).toHaveURL(/\/ueber-aqualign$/);
 });
 
 test('alte Links mit Hash führen zum jeweiligen Angebot', async ({ page }) => {
@@ -170,18 +170,18 @@ test('schlägt das Vorladen fehl, wird der Link normal geöffnet', async ({ page
 
 test('das Hauptmenü wiederholt den Schalter nur im Hamburger-Menü', async ({ page, isMobile }) => {
     const link = page.locator('#navigation-menu a[href="/eiswasser"]');
-    for (const url of ['/schwimmtraining', '/eiswasser', '/about.html']) {
+    for (const url of ['/schwimmtraining', '/eiswasser', '/ueber-aqualign']) {
         await page.goto(url);
         if (isMobile) await page.locator('label[for="navigation"]').click();
-        await expect(link).toBeVisible({ visible: isMobile || url === '/about.html' });
+        await expect(link).toBeVisible({ visible: isMobile || url === '/ueber-aqualign' });
     }
 });
 
 test('Inhaltsseiten übernehmen das zuletzt gewählte Angebot', async ({ page }) => {
-    await page.goto('/about.html');
+    await page.goto('/ueber-aqualign');
     await expect(page.locator('body')).not.toHaveClass(/\bcold\b/);
     await page.goto('/eiswasser');
-    await page.goto('/about.html');
+    await page.goto('/ueber-aqualign');
     await expect(page.locator('body')).toHaveClass(/\bcold\b/);
 });
 
@@ -196,7 +196,7 @@ test('beim Laden mit Eisbaden-Palette läuft keine Transition', async ({ page })
         };
         addEventListener('transitionrun', record, true);
     });
-    for (const url of ['/eiswasser', '/about.html']) {
+    for (const url of ['/eiswasser', '/ueber-aqualign']) {
         await page.goto(url, { waitUntil: 'networkidle' });
         await expect(page.locator('body')).toHaveClass(/\bcold\b/);
         expect(await page.evaluate(() => window.__transitions)).toEqual([]);

@@ -20,7 +20,7 @@ async function openWithKeyboard(page) {
 }
 
 test('Öffnen setzt aria-expanded und fokussiert den ersten Link', async ({ page }) => {
-    await page.goto('/about.html');
+    await page.goto('/ueber-aqualign');
     await expect(menu(page)).toBeHidden();
     await expect(toggle(page)).toHaveAttribute('aria-expanded', 'false');
 
@@ -30,7 +30,7 @@ test('Öffnen setzt aria-expanded und fokussiert den ersten Link', async ({ page
 });
 
 test('Tab hält den Fokus im geöffneten Menü', async ({ page }) => {
-    await page.goto('/about.html');
+    await page.goto('/ueber-aqualign');
     await openWithKeyboard(page);
 
     await links(page).last().focus();
@@ -42,7 +42,7 @@ test('Tab hält den Fokus im geöffneten Menü', async ({ page }) => {
 });
 
 test('Escape schließt das Menü und gibt den Fokus an den Schalter zurück', async ({ page }) => {
-    await page.goto('/about.html');
+    await page.goto('/ueber-aqualign');
     await openWithKeyboard(page);
 
     await page.keyboard.press('Escape');

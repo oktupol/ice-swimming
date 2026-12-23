@@ -7,6 +7,7 @@ const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const md = require('./src/utils/markdown');
 const { picture } = require('./src/utils/images');
 const workshops = require('./src/utils/workshops');
+const redirects = require('./src/utils/redirects');
 
 // Leave /public/* URLs untouched so css-loader doesn't try to resolve them as modules.
 // The hero background AVIF/WebP files are generated into dist/public/ by scripts/generate-images.js
@@ -55,6 +56,16 @@ const htmlPages = fs
             }),
     );
 
+const redirectPages = Object.entries(redirects).map(
+    ([from, target]) =>
+        new HtmlWebpackPlugin({
+            templateContent: () =>
+                ejs.renderFile(path.resolve(htmlDir, 'partials/_redirect.ejs'), { target }),
+            filename: path.resolve(__dirname, 'dist', `${from}.html`),
+            inject: false,
+        }),
+);
+
 module.exports = (env, argv) => {
     const isProd = argv.mode !== 'development';
     return {
@@ -86,6 +97,7 @@ module.exports = (env, argv) => {
         },
         plugins: [
             ...htmlPages,
+            ...redirectPages,
             // The styles ship as a stylesheet <link> in <head>, which blocks rendering until
             // it has loaded. Injected by the deferred bundle instead (style-loader), a slow
             // connection first painted the page unstyled — the logo at its full natural size.
