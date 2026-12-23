@@ -31,25 +31,37 @@ blockquote.testimonial {
 }
 
 .testimonial-list {
-  display: grid;
+  // On phones a row to swipe through: stacked, the cards pushed the booking
+  // section two screens down. Keyboard users scroll it by tabbing through the
+  // cards, which are buttons.
+  display: flex;
+  gap: 1em;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin: 1.5em 0;
+  // Room for the focus outline, which the scroll container would clip.
+  padding: 5px;
+  scroll-padding: 5px;
+  list-style: none;
+
   // Two columns at most, never more: across four the cards got so narrow that
   // the clamped teaser showed barely a sentence and the whole point of a
   // preview was lost. The upper bound on the track keeps the pair from
   // stretching over the full width of the column on a wide screen.
-  grid-template-columns: minmax(0, 28rem);
-  justify-content: center;
-  gap: 1em;
-  margin: 1.5em 0;
-  padding: 0;
-  list-style: none;
-
   @include medium {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 28rem));
+    justify-content: center;
+    overflow: visible;
+    padding: 0;
   }
 }
 
 .testimonial-item {
   display: flex;
+  // Narrower than the row, so the next card peeks in and invites swiping.
+  flex: 0 0 min(85%, 28rem);
+  scroll-snap-align: start;
 }
 
 // A section with a single stimme would otherwise have it sit in the left of the
@@ -57,7 +69,18 @@ blockquote.testimonial {
 .testimonial-item:only-child {
   grid-column: 1 / -1;
   justify-self: center;
+  flex-basis: 100%;
   width: min(100%, 28rem);
+}
+
+// Likewise the last of an odd number: centred under the pairs, at the width of
+// one track.
+.testimonial-item:last-child:nth-child(odd):not(:only-child) {
+  @include medium {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.5em);
+  }
 }
 
 .testimonial-card {
@@ -83,15 +106,28 @@ blockquote.testimonial {
   }
 }
 
-.testimonial-avatar {
+// The second selector is the no-JS fallback, where the portrait still sits
+// inside the quote.
+.testimonial-avatar,
+blockquote.testimonial img {
   width: 5rem;
   height: 5rem;
   border-radius: 50%;
   object-fit: cover;
 }
 
-// Placeholder standing in until the real portraits arrive: the initial on a
-// disc in the colours of the CTA button, whose tokens already keep the label
+blockquote.testimonial img {
+  display: block;
+  margin-bottom: 0.6em;
+}
+
+// With the <picture> being `display: contents`, its <source> would count as an
+// empty flex item of card and popover and add a second gap above the portrait.
+.testimonials source {
+  display: none;
+}
+
+// Placeholder for everyone without a portrait: the initial on a disc in the colours of the CTA button, whose tokens already keep the label
 // at >= 4.5:1 on its fill in both palettes.
 .testimonial-avatar-placeholder {
   display: flex;

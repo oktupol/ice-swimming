@@ -2,7 +2,7 @@
 //
 // Runs before webpack (via the prebuild/prestart/prewatch npm hooks). It scans src/
 // for JPG basenames, so adding a new image requires no config change — just reference
-// it from an .ejs (via the picture() helper) or .scss (background url) and rebuild.
+// it from an .ejs or .md (via the picture() helper) or .scss (background url) and rebuild.
 //
 // Output: dist/public/<name>-<width>.{avif,webp} (responsive variants),
 // dist/public/<name>.{avif,webp} (full size, used by the hero CSS image-set), and a
@@ -35,7 +35,7 @@ const FORMATS = {
 // settings is regenerated rather than reused.
 const SETTINGS_KEY = JSON.stringify({ WIDTHS, FORMATS });
 
-const TEXT_EXTENSIONS = /\.(ejs|js|ts|scss|css|html)$/;
+const TEXT_EXTENSIONS = /\.(ejs|md|js|ts|scss|css|html)$/;
 const JPG_REF_REGEX = /[\w.-]+\.jpe?g/g;
 
 // Collect every JPG basename mentioned anywhere in src/. This catches both
