@@ -1,4 +1,4 @@
-<section class="cold" id="eisbaden" aria-label="Eisbaden &amp; Eisschwimmen">
+<section id="eiswasser" aria-label="Eisbaden &amp; Eisschwimmen">
     <h2>Workshops Eisbaden &amp; Eisschwimmen</h2>
     <%- include('./_workshop-schedule') %>
 
@@ -35,9 +35,16 @@
 
     <%- md('../content/eisbaden/ort-und-buchung.md') %>
 
+    <% if (workshops.weekends.length) { %>
     <p class="cta">
         <a href="https://www.terrassenhof.de/angebotearrangements/eisbaden">Wochenend-Workshop über das Hotel buchen</a>
     </p>
+    <% } else { %>
+    <p>
+        Die nächsten Termine stehen bald fest. Schreib mir gern eine
+        <a href="mailto:franziska@aqualign.de">E-Mail</a>, dann sage ich dir Bescheid.
+    </p>
+    <% } %>
 
     <%- md('../content/eisbaden/buchung-tages-workshop.md') %>
 
@@ -45,7 +52,7 @@
         <a href="mailto:franziska@aqualign.de"><span class="nowrap">Tages-Workshop</span> per <span class="nowrap">E-Mail</span> anfragen</a>
     </p>
 
-    <p class="mode-crosslink">
-        <a href="#schwimmtraining">Auch interessant: Techniktraining Schwimmen</a>
+    <p class="offer-crosslink">
+        <a href="/schwimmtraining">Auch interessant: Techniktraining Schwimmen</a>
     </p>
 </section>

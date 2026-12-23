@@ -1,88 +1,80 @@
 @use 'viewports' as *;
 
+// The link pair in the hero that leads to the two offer pages, drawn as a toggle
+// (partials/_hero-header.ejs). Positioned like in-flow content, unlike the main nav.
 .switch {
-  .switch-label {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 0.5em;
-    @include xsmall {
-      gap: 0.8em;
-    }
-    font-size: 1.25em;
-    text-shadow:
-      0 0 0.3em black,
-      0 0 0.5em black;
-    cursor: pointer;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5em;
+  @include xsmall {
+    gap: 0.8em;
+  }
+  font-size: 1.25em;
+  text-shadow:
+    0 0 0.3em black,
+    0 0 0.5em black;
 
-    .label {
-      font-size: 0.8em;
-      @include xsmall {
-        font-size: 1em;
-      }
-    }
+  a {
+    color: inherit;
+    text-decoration: none;
 
-    .slider {
-      --slider-width: 1.5em;
-      --slider-height: 0.6;
-      --slider-size: 0.5;
-      @include small {
-        --slider-width: 2em;
-        --slider-size: 0.75;
-      }
-      @include medium {
-        --slider-width: 2.3em;
-        --slider-height: 0.5;
-      }
-      @include large {
-        --slider-width: 2.6em;
-        --slider-size: 0.85;
-      }
-
-      width: var(--slider-width);
-      flex-shrink: 0;
-      border: 1px solid var(--main-color);
-      background-color: rgba(0, 0, 0, 0.3);
-      font-size: var(--slider-width);
-      height: calc(var(--slider-height) * var(--slider-width));
-      border-radius: calc(0.5 * var(--slider-height) * var(--slider-width));
-      display: flex;
-      align-items: center;
-
-      span {
-        height: calc(var(--slider-size) * 1em);
-        aspect-ratio: 1;
-        border-radius: 50%;
-        background-color: var(--main-color);
-
-        --margin-left: calc(
-          0.5 * ((var(--slider-height) * var(--slider-width)) - (1em * var(--slider-size)))
-        );
-        margin-left: var(--margin-left);
-
-        transition: margin-left 0.3s ease-in-out;
-      }
+    &:focus-visible {
+      outline: 3px solid var(--main-color);
+      outline-offset: 3px;
     }
   }
 
-  input[type='checkbox'] {
-    // Visually hidden but kept focusable for keyboard users
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    margin: -1px;
-    padding: 0;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    border: 0;
+  .label {
+    font-size: 0.8em;
+    @include xsmall {
+      font-size: 1em;
+    }
+  }
 
-    &:checked ~ .switch-label .slider span {
-      margin-left: calc(var(--slider-width) - (1em * var(--slider-size)) - var(--margin-left));
+  .slider {
+    --slider-width: 1.5em;
+    --slider-height: 0.6;
+    --slider-size: 0.5;
+    @include small {
+      --slider-width: 2em;
+      --slider-size: 0.75;
+    }
+    @include medium {
+      --slider-width: 2.3em;
+      --slider-height: 0.5;
+    }
+    @include large {
+      --slider-width: 2.6em;
+      --slider-size: 0.85;
     }
 
-    &:focus-visible ~ .switch-label .slider {
-      outline: 3px solid var(--main-color);
-      outline-offset: 3px;
+    width: var(--slider-width);
+    flex-shrink: 0;
+    border: 1px solid var(--main-color);
+    background-color: rgba(0, 0, 0, 0.3);
+    font-size: var(--slider-width);
+    height: calc(var(--slider-height) * var(--slider-width));
+    border-radius: calc(0.5 * var(--slider-height) * var(--slider-width));
+    display: flex;
+    align-items: center;
+
+    span {
+      height: calc(var(--slider-size) * 1em);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background-color: var(--main-color);
+
+      --margin-left: calc(
+        0.5 * ((var(--slider-height) * var(--slider-width)) - (1em * var(--slider-size)))
+      );
+      margin-left: var(--margin-left);
+
+      transition: margin-left 0.3s ease-in-out;
+
+      body.cold & {
+        margin-left: calc(var(--slider-width) - (1em * var(--slider-size)) - var(--margin-left));
+      }
     }
   }
 }

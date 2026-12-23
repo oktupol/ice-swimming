@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <title>Schwimmtraining – Aqualign Swim &amp; Ice | Franziska Partheymüller</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <%- include('./partials/_meta', {
+        path: 'schwimmtraining',
+        ogTitle: 'Schwimmtraining – Aqualign Swim & Ice',
+        description: 'Techniktraining Schwimmen für Kinder und Erwachsene mit Franziska Partheymüller – Weltmeisterin im Eisschwimmen und Teamkapitänin der deutschen Nationalmannschaft. Fokus auf Technik, Wasserlage und Effizienz.'
+    }) %>
+    <link rel="icon" type="image/svg+xml" href="/public/Logo.svg" sizes="any"/>
+    <%- include('./partials/_hero-preload', { cold: false }) %>
+    <%- include('./partials/_json-ld', { cold: false }) %>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
+
+<%- include('./partials/_hero-header', { cold: false }) %>
+
+<main id="main">
+    <%- include('./partials/schwimmtraining') %>
+</main>
+
+<%- include('./partials/_footer') %>
+
+</body>
+</html>

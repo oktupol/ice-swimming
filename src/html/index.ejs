@@ -1,114 +1,44 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <title>Schwimmtraining, Eisbaden &amp; Eisschwimmen – Aqualign | Franziska Partheymüller</title>
+    <title>Aqualign Swim &amp; Ice – Franziska Partheymüller</title>
     <meta charset="utf-8">
+    <%# Leads to the offer last visited in this session, otherwise to Schwimmtraining. GitHub Pages
+        cannot redirect on the server. The hashes are from the time when both offers were sections
+        of this page; old links still use them. replace() keeps this page out of the history. -%>
+    <script>
+        (function () {
+            var offers = ['schwimmtraining', 'eiswasser'];
+            // As a hash, the Eiswasser page was called #eisbaden.
+            var offer = location.hash === '#eisbaden' ? 'eiswasser' : location.hash.slice(1);
+            if (offers.indexOf(offer) < 0) {
+                try {
+                    offer = sessionStorage.getItem('aqualign-mode');
+                } catch (e) {
+                    offer = null;
+                }
+            }
+            if (offers.indexOf(offer) < 0) offer = offers[0];
+            location.replace('/' + offer + location.search);
+        })();
+    </script>
+    <noscript><meta http-equiv="refresh" content="0; url=/schwimmtraining"></noscript>
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <%# The canonical URL is the page this one leads to by default. Link previews do not run the
+        script, so they show the metadata below. -%>
     <%- include('./partials/_meta', {
-        path: '',
+        path: 'schwimmtraining',
         ogTitle: 'Schwimmtraining, Eisbaden & Eisschwimmen – Aqualign',
         description: 'Schwimmtraining sowie Workshops für Eisbaden und Eisschwimmen mit Franziska Partheymüller – Weltmeisterin im Eisschwimmen und Teamkapitänin der deutschen Nationalmannschaft. Techniktraining, Kälteanpassung und mentale Stärke.'
     }) %>
     <link rel="icon" type="image/svg+xml" href="/public/Logo.svg" sizes="any"/>
-    <%- include('./partials/_hero-preload') %>
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@graph": [
-                {
-                    "@type": "Person",
-                    "name": "Franziska Partheymüller",
-                    "jobTitle": "Notfallsanitäterin, Heilpraktikerin und Schwimmtrainerin",
-                    "description": "Zweifache Weltmeisterin im Eisschwimmen (50 m Brust), Teamkapitänin der deutschen Nationalmannschaft und Notfallsanitäterin mit über 10 Jahren Erfahrung im Schwimmtraining.",
-                    "url": "https://aqualign.de/",
-                    "sameAs": ["https://www.instagram.com/franziskapartheymueller/"],
-                    "award": [
-                        "IISA 5th World Championship 2023, Samoëns – Gold, 50 m Brust",
-                        "IISA 4th World Championship 2022, Głogów – Gold, 50 m Brust"
-                    ]
-                },
-                {
-                    "@type": "WebSite",
-                    "name": "Aqualign Swim & Ice",
-                    "url": "https://aqualign.de/",
-                    "description": "Schwimmtraining, Eisbaden und Eisschwimmen mit Franziska Partheymüller",
-                    "sameAs": ["https://www.instagram.com/aqualign_swim_ice/"],
-                    "inLanguage": "de-DE"
-                },
-                {
-                    "@type": "Service",
-                    "name": "Techniktraining Schwimmen",
-                    "description": "Individuelles Schwimmtraining mit Fokus auf Technik, Wasserlage und Effizienz. Für Kinder und Erwachsene.",
-                    "provider": {
-                        "@type": "Person",
-                        "name": "Franziska Partheymüller"
-                    },
-                    "areaServed": "DE",
-                    "serviceType": "Schwimmtraining"
-                },
-                {
-                    "@type": "Service",
-                    "name": "Workshops Eisbaden & Eisschwimmen",
-                    "description": "Workshops für Eisbaden und Eisschwimmen mit Fokus auf Atemkontrolle, mentale Stärke und sichere Kälteanpassung.",
-                    "provider": {
-                        "@type": "Person",
-                        "name": "Franziska Partheymüller"
-                    },
-                    "areaServed": "DE",
-                    "serviceType": "Eisbaden und Eisschwimmen"
-                }
-            ]
-        }
-    </script>
 </head>
 <body>
-<%- include('./partials/_initial-mode', { landing: true }) %>
-
-<a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
-
-<header>
-    <div class="header-container">
-        <h1>
-            <span class="logo">
-                <img class="snowflake" src="/public/Snowflake-outline.svg" draggable="false" alt="">
-                <img class="header-logo" src="/public/Logo.svg" draggable="false" alt="Aqualign Logo">
-            </span>
-            <%- include('./partials/_wordmark') %>
-            <span class="sr-only">Aqualign Swim &amp; Ice</span>
-        </h1>
-        <small class="subtitle">
-            <span>Präzision im Wasser</span>
-            <span class="dash">&ndash;</span>
-            <span>Mentale Stärke im Eis</span>
-        </small>
-    </div>
-
-    <div class="switch">
-        <input type="checkbox" id="switch" role="switch" aria-checked="false"
-               aria-label="Zwischen Schwimmtraining und Eiswasser wechseln">
-        <label for="switch" class="switch-label">
-            <span class="label">Schwimm&shy;training</span>
-            <span class="slider">
-                <span></span>
-            </span>
-            <span class="label">Eis&shy;wasser</span>
-        </label>
-        <div class="sr-only" aria-live="polite" id="mode-announcement"></div>
-    </div>
-
-    <div class="scroll-cue" aria-hidden="true"><span></span><span></span><span></span></div>
-
-    <hr class="gradient"/>
-
-    <%- include('./partials/_nav') %>
-</header>
-
-<main id="main">
-    <%- include('./partials/schwimmtraining') %>
-    <%- include('./partials/eisbaden') %>
+<main>
+    <noscript>
+        <p><a href="/schwimmtraining">Schwimmtraining</a></p>
+        <p><a href="/eiswasser">Eisbaden &amp; Eisschwimmen</a></p>
+    </noscript>
 </main>
-
-<%- include('./partials/_footer') %>
-
 </body>
 </html>
