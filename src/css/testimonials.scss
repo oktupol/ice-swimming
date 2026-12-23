@@ -60,6 +60,16 @@ blockquote.testimonial {
   width: min(100%, 28rem);
 }
 
+// Likewise the last of an odd number: centred under the pairs, at the width of
+// one track.
+.testimonial-item:last-child:nth-child(odd):not(:only-child) {
+  @include medium {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.5em);
+  }
+}
+
 .testimonial-card {
   display: flex;
   flex-direction: column;
@@ -83,15 +93,28 @@ blockquote.testimonial {
   }
 }
 
-.testimonial-avatar {
+// The second selector is the no-JS fallback, where the portrait still sits
+// inside the quote.
+.testimonial-avatar,
+blockquote.testimonial img {
   width: 5rem;
   height: 5rem;
   border-radius: 50%;
   object-fit: cover;
 }
 
-// Placeholder standing in until the real portraits arrive: the initial on a
-// disc in the colours of the CTA button, whose tokens already keep the label
+blockquote.testimonial img {
+  display: block;
+  margin-bottom: 0.6em;
+}
+
+// With the <picture> being `display: contents`, its <source> would count as an
+// empty flex item of card and popover and add a second gap above the portrait.
+.testimonials source {
+  display: none;
+}
+
+// Placeholder for everyone without a portrait: the initial on a disc in the colours of the CTA button, whose tokens already keep the label
 // at >= 4.5:1 on its fill in both palettes.
 .testimonial-avatar-placeholder {
   display: flex;

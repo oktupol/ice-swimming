@@ -21,20 +21,19 @@ let popoverCount = 0;
 /**
  * Builds the round profile picture shown above the name.
  *
- * Until real photos are available this is a placeholder carrying the person's
- * initial. A portrait supplied in the content fragment — an `<img>` next to the
- * quote — is used instead, so dropping the real pictures in later needs no
- * change here.
+ * A portrait supplied in the content fragment — a `picture()` inside the
+ * `<blockquote>` — is used if there is one; otherwise this is a placeholder
+ * carrying the person's initial.
  * @param {string} name The name the quote is attributed to.
- * @param {?HTMLImageElement} portrait Portrait from the fragment, if any.
+ * @param {?HTMLPictureElement} portrait Portrait from the fragment, if any.
  * @returns {HTMLElement} The avatar element, ready to insert.
  */
 const buildAvatar = (name, portrait) => {
     if (portrait) {
-        /** @type {HTMLImageElement} A copy, so the original stays untouched. */
-        const image = portrait.cloneNode(true);
-        image.classList.add('testimonial-avatar');
-        return image;
+        /** @type {HTMLPictureElement} A copy, as card and popover each need one. */
+        const picture = portrait.cloneNode(true);
+        picture.querySelector('img').classList.add('testimonial-avatar');
+        return picture;
     }
 
     /** @type {HTMLSpanElement} Placeholder disc with the initial. */
@@ -62,8 +61,10 @@ const buildCard = (quote, cite) => {
     /** @type {string} Unique id tying the card's button to its popover. */
     const id = `testimonial-popover-${++popoverCount}`;
 
-    /** @type {?HTMLImageElement} Portrait from the fragment, if supplied. */
-    const portrait = quote.querySelector('img');
+    /** @type {?HTMLPictureElement} Portrait from the fragment, if supplied. */
+    const portrait = quote.querySelector('picture');
+    // Shown as the avatar instead; left in, the popover would show it twice.
+    portrait?.remove();
 
     /** @type {HTMLButtonElement} The card itself, a single big button. */
     const card = document.createElement('button');
