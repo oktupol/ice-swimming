@@ -25,10 +25,10 @@
 
     <nav class="switch" aria-label="Angebot">
         <a class="label" href="/schwimmtraining"<% if (!cold) { %> aria-current="page"<% } %>>Schwimm&shy;training</a>
-        <a class="slider" href="<%= cold ? '/schwimmtraining' : '/eisbaden' %>" tabindex="-1" aria-hidden="true">
+        <a class="slider" href="<%= cold ? '/schwimmtraining' : '/eiswasser' %>" tabindex="-1" aria-hidden="true">
             <span></span>
         </a>
-        <a class="label" href="/eisbaden"<% if (cold) { %> aria-current="page"<% } %>>Eis&shy;wasser</a>
+        <a class="label" href="/eiswasser"<% if (cold) { %> aria-current="page"<% } %>>Eis&shy;wasser</a>
     </nav>
     <div class="sr-only" aria-live="polite" id="offer-announcement"></div>
 

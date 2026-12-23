@@ -29,7 +29,7 @@ const STORAGE_KEY = 'aqualign-mode';
  */
 const ANNOUNCEMENTS = {
     schwimmtraining: 'Schwimmtraining wird angezeigt',
-    eisbaden: 'Eiswasser wird angezeigt',
+    eiswasser: 'Eiswasser wird angezeigt',
 };
 
 /**
@@ -137,7 +137,7 @@ const initOfferSwitch = (initial) => {
         // gallery.js and testimonials.js enhance the section on its first appearance.
         to.section.dispatchEvent(new CustomEvent('offershown', { bubbles: true }));
 
-        document.body.classList.toggle('cold', name === 'eisbaden');
+        document.body.classList.toggle('cold', name === 'eiswasser');
         document.querySelectorAll('.switch .label').forEach((label) => {
             if (offerAt(new URL(label.href)) === name) {
                 label.setAttribute('aria-current', 'page');

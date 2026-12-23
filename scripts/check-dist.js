@@ -19,7 +19,13 @@ const ORIGIN = 'https://aqualign.de';
 const NOT_FOUND_BASE = `${ORIGIN}/does/not/exist`;
 
 // The offer pages, and the @types each describes in its JSON-LD block (_json-ld.ejs).
-const OFFER_PAGES = ['schwimmtraining.html', 'eisbaden.html'];
+const OFFER_PAGES = ['schwimmtraining.html', 'eiswasser.html'];
+
+// The hero each offer page shows and preloads.
+const OFFER_HEROES = {
+    'schwimmtraining.html': '/public/hero-schwimmtraining.avif',
+    'eiswasser.html': '/public/hero-eisbaden.avif',
+};
 
 // The canonical path of a page. The offers are linked without extension, which GitHub Pages
 // resolves; index.html only redirects, by default to the Schwimmtraining.
@@ -140,9 +146,7 @@ function checkHeroPreloads(file, doc) {
         .join('\n');
     const inImageSet = [...new Set(bundleCss.match(/\/public\/[\w.-]+\.avif/g) || [])].sort();
 
-    const expected = OFFER_PAGES.includes(file)
-        ? [`/public/hero-${path.basename(file, '.html')}.avif`]
-        : inImageSet;
+    const expected = OFFER_PAGES.includes(file) ? [OFFER_HEROES[file]] : inImageSet;
     if (
         preloaded.join() !== expected.join() ||
         !expected.every((url) => inImageSet.includes(url))

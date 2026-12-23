@@ -6,7 +6,7 @@ const { AxeBuilder } = require('@axe-core/playwright');
 
 const PAGES = [
     ['Schwimmtraining', '/schwimmtraining'],
-    ['Eisbaden', '/eisbaden'],
+    ['Eiswasser', '/eiswasser'],
     ['Über mich', '/about-me.html'],
     ['Über Aqualign', '/about.html'],
     ['Impressum', '/imprint.html'],

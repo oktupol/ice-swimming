@@ -10,8 +10,8 @@ test.beforeEach(({ isMobile }) => {
 test('eine überlaufende Galerie lässt sich per Tastatur fokussieren und scrollen', async ({
     page,
 }) => {
-    await page.goto('/eisbaden');
-    const gallery = page.locator('#eisbaden .gallery');
+    await page.goto('/eiswasser');
+    const gallery = page.locator('#eiswasser .gallery');
     await expect(gallery).toHaveAttribute('tabindex', '0');
     await expect(gallery).toHaveAttribute('aria-label', 'Bildergalerie');
 
@@ -22,8 +22,8 @@ test('eine überlaufende Galerie lässt sich per Tastatur fokussieren und scroll
 });
 
 test('die Punkte folgen dem Bild und springen per Klick dorthin', async ({ page }) => {
-    await page.goto('/eisbaden');
-    const wrapper = page.locator('#eisbaden .gallery-wrapper');
+    await page.goto('/eiswasser');
+    const wrapper = page.locator('#eiswasser .gallery-wrapper');
     const dots = wrapper.locator('.gallery-dot');
     const imageCount = await wrapper.locator('.gallery img').count();
 

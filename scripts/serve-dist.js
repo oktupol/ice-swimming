@@ -29,7 +29,7 @@ function resolveFile(urlPath) {
     if (pathname.endsWith('/')) pathname += 'index.html';
     const file = path.join(DIST_DIR, path.normalize(pathname));
     if (!file.startsWith(DIST_DIR + path.sep)) return null;
-    // Like GitHub Pages: /eisbaden is served from eisbaden.html.
+    // Like GitHub Pages: /eiswasser is served from eiswasser.html.
     return [file, `${file}.html`].find((f) => fs.existsSync(f) && fs.statSync(f).isFile()) || null;
 }
 

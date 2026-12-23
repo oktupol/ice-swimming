@@ -8,8 +8,9 @@
         of this page; old links still use them. replace() keeps this page out of the history. -%>
     <script>
         (function () {
-            var offers = ['schwimmtraining', 'eisbaden'];
-            var offer = location.hash.slice(1);
+            var offers = ['schwimmtraining', 'eiswasser'];
+            // As a hash, the Eiswasser page was called #eisbaden.
+            var offer = location.hash === '#eisbaden' ? 'eiswasser' : location.hash.slice(1);
             if (offers.indexOf(offer) < 0) {
                 try {
                     offer = sessionStorage.getItem('aqualign-mode');
@@ -36,7 +37,7 @@
 <main>
     <noscript>
         <p><a href="/schwimmtraining">Schwimmtraining</a></p>
-        <p><a href="/eisbaden">Eisbaden &amp; Eisschwimmen</a></p>
+        <p><a href="/eiswasser">Eisbaden &amp; Eisschwimmen</a></p>
     </noscript>
 </main>
 </body>

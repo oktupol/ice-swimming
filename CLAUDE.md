@@ -110,8 +110,8 @@ The two offer pages additionally carry a JSON-LD block (`Person`, `WebSite` and 
 ### The two offer pages
 
 The site has two offers, each a complete page of its own: **Schwimmtraining** (`/schwimmtraining`,
-deep-blue palette) and **Eisbaden** (`/eisbaden`, ice-blue palette). Both palettes are taken from
-the logo. GitHub Pages serves `/eisbaden` from `eisbaden.html`; the dev server and
+deep-blue palette) and **Eisbaden** (`/eiswasser`, like its label on the switch; ice-blue palette). Both palettes are taken from
+the logo. GitHub Pages serves `/eiswasser` from `eiswasser.html`; the dev server and
 `serve-dist.js` imitate that. Link the offers without `.html`.
 
 - `/` (`index.ejs`) only redirects, by inline script: to the offer named in the hash (`/#eisbaden` — how the offers were addressed until December 2026, keep it), else the one last visited in this session, else Schwimmtraining. GitHub Pages has no server-side redirects. Its canonical is `/schwimmtraining`; its Open Graph tags are what link previews of the bare domain show
@@ -123,7 +123,7 @@ the logo. GitHub Pages serves `/eisbaden` from `eisbaden.html`; the dev server a
 - The two hero backgrounds are stacked as `header::before` (Eisbaden) and `header::after` (Schwimmtraining), cross-faded by opacity — likewise the snowflake in the logo
 - The switch in the hero (`partials/_hero-header.ejs`) is a `<nav>` with one link per offer, styled as a toggle. The slider between them links to the other page, hidden from keyboard and screen readers because it repeats the labels
 - Every switch by link scrolls to the top, since the content is swapped wholesale; on back/forward the browser restores the position
-- The page contents live in `partials/schwimmtraining.ejs` and `partials/eisbaden.ejs` (no `_` prefix, unlike the site-chrome partials) — edit those, not the pages
+- The page contents live in `partials/schwimmtraining.ejs` and `partials/eiswasser.ejs` (no `_` prefix, unlike the site-chrome partials) — edit those, not the pages
 - The heading "Aqualign Swim & Ice" is the logo wordmark from the brand lockups in `aqualign-docs/logos/` (`*_C-welle.svg`), inlined as SVG by `partials/_wordmark.ejs` and recoloured by `.wordmark` in `header.scss` (name in `--main-color`, tagline and waves in `--medium-color`) — the lockups themselves are navy for print on white. The text is carried by an `.sr-only` span beside it. The compact header of the content pages uses the horizontal A lockup instead (`partials/_wordmark-horizontal.ejs`, icon beside the wordmark)
 
 ### Conventions
@@ -150,7 +150,7 @@ the logo. GitHub Pages serves `/eisbaden` from `eisbaden.html`; the dev server a
 |------|--------|-------|
 | `index.ejs` | `index.html` | Redirects to one of the two offer pages |
 | `schwimmtraining.ejs` | `schwimmtraining.html` | Techniktraining Schwimmen: full-height hero header with the switch, JSON-LD structured data |
-| `eisbaden.ejs` | `eisbaden.html` | Workshops Eisbaden & Eisschwimmen: same structure, `cold` palette |
+| `eiswasser.ejs` | `eiswasser.html` | Workshops Eisbaden & Eisschwimmen: same structure, `cold` palette |
 | `about-me.ejs` | `about-me.html` | "Über mich" — Franziska Partheymüller |
 | `about.ejs` | `about.html` | "Über Aqualign" — what the name means |
 | `imprint.ejs` | `imprint.html` | Legal imprint (Impressum) |
