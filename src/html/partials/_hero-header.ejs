@@ -1,0 +1,40 @@
+<%#
+  The full-height header of the two offer pages. Expects `cold`: true on the Eisbaden page
+  false on the Schwimmtraining page.
+
+  The switch is two links. The slider between them is a third one to the other page, for the
+  mouse and touch only — for keyboard and screen reader users it would just repeat them.
+  offer-switch.js follows these links without a page load and keeps this header in step.
+-%>
+<header>
+    <div class="header-container">
+        <h1>
+            <span class="logo">
+                <img class="snowflake" src="/public/Snowflake-outline.svg" draggable="false" alt="">
+                <img class="header-logo" src="/public/Logo.svg" draggable="false" alt="Aqualign Logo">
+            </span>
+            <%- include('./_wordmark') %>
+            <span class="sr-only">Aqualign Swim &amp; Ice</span>
+        </h1>
+        <small class="subtitle">
+            <span>Präzision im Wasser</span>
+            <span class="dash">&ndash;</span>
+            <span>Mentale Stärke im Eis</span>
+        </small>
+    </div>
+
+    <nav class="switch" aria-label="Angebot">
+        <a class="label" href="/schwimmtraining"<% if (!cold) { %> aria-current="page"<% } %>>Schwimm&shy;training</a>
+        <a class="slider" href="<%= cold ? '/schwimmtraining' : '/eisbaden' %>" tabindex="-1" aria-hidden="true">
+            <span></span>
+        </a>
+        <a class="label" href="/eisbaden"<% if (cold) { %> aria-current="page"<% } %>>Eis&shy;wasser</a>
+    </nav>
+    <div class="sr-only" aria-live="polite" id="offer-announcement"></div>
+
+    <div class="scroll-cue" aria-hidden="true"><span></span><span></span><span></span></div>
+
+    <hr class="gradient"/>
+
+    <%- include('./_nav') %>
+</header>

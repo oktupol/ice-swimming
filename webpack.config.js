@@ -74,6 +74,15 @@ module.exports = (env, argv) => {
             },
             port: 3000,
             open: false,
+            // GitHub Pages serves /eisbaden from eisbaden.html; do the same here.
+            historyApiFallback: {
+                rewrites: [
+                    {
+                        from: /^\/[\w-]+$/,
+                        to: ({ parsedUrl }) => `${parsedUrl.pathname}.html`,
+                    },
+                ],
+            },
         },
         plugins: [
             ...htmlPages,

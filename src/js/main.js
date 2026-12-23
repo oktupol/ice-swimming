@@ -5,9 +5,8 @@
  * behavioural modules that wire up the page once it loads.
  */
 
-require('./no-initial-transitions.js');
 require('../css/_index.scss');
-require('./site-state.js');
+require('./offer-switch.js');
 require('./navigation.js');
 require('./footer.js');
 require('./gallery.js');

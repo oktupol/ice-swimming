@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <title>Workshops Eisbaden &amp; Eisschwimmen – Aqualign | Franziska Partheymüller</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <%- include('./partials/_meta', {
+        path: 'eisbaden',
+        ogTitle: 'Workshops Eisbaden & Eisschwimmen – Aqualign',
+        description: 'Workshops für Eisbaden und Eisschwimmen am Tegernsee mit Franziska Partheymüller – Weltmeisterin im Eisschwimmen und Teamkapitänin der deutschen Nationalmannschaft. Atmung, sichere Kälteanpassung und mentale Stärke.'
+    }) %>
+    <link rel="icon" type="image/svg+xml" href="/public/Logo.svg" sizes="any"/>
+    <%- include('./partials/_hero-preload', { cold: true }) %>
+    <%- include('./partials/_json-ld', { cold: true }) %>
+</head>
+<body class="cold">
+
+<a href="#main" class="skip-link">Zum Hauptinhalt springen</a>
+
+<%- include('./partials/_hero-header', { cold: true }) %>
+
+<main id="main">
+    <%- include('./partials/eisbaden') %>
+</main>
+
+<%- include('./partials/_footer') %>
+
+</body>
+</html>

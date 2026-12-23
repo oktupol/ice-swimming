@@ -112,4 +112,17 @@ const setupGallery = (gallery) => {
     update();
 };
 
-document.querySelectorAll('.gallery').forEach(setupGallery);
+/**
+ * Wires up every gallery inside a container that has not been wired up yet.
+ * @param {Document|HTMLElement} root The container to search.
+ * @returns {void}
+ */
+const setupGalleries = (root) => {
+    root.querySelectorAll('.gallery').forEach((gallery) => {
+        if (!gallery.closest('.gallery-wrapper')) setupGallery(gallery);
+    });
+};
+
+setupGalleries(document);
+// Dispatched by offer-switch.js on the section it has just put on the page.
+document.addEventListener('offershown', (event) => setupGalleries(event.target));

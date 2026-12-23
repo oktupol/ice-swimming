@@ -18,7 +18,15 @@ const ORIGIN = 'https://aqualign.de';
 // against a nested path catches relative URLs that only work from the site root.
 const NOT_FOUND_BASE = `${ORIGIN}/does/not/exist`;
 
-// The @types index.ejs describes in its JSON-LD block.
+// The offer pages, and the @types each describes in its JSON-LD block (_json-ld.ejs).
+const OFFER_PAGES = ['schwimmtraining.html', 'eisbaden.html'];
+
+// The canonical path of a page. The offers are linked without extension, which GitHub Pages
+// resolves; index.html only redirects, by default to the Schwimmtraining.
+function canonicalPath(file) {
+    if (file === 'index.html') return 'schwimmtraining';
+    return OFFER_PAGES.includes(file) ? file.replace(/\.html$/, '') : file;
+}
 const EXPECTED_JSON_LD_TYPES = ['Person', 'WebSite', 'Service'];
 
 /** @type {string[]} */
@@ -30,11 +38,13 @@ const fail = (page, message) => {
 
 const readPage = (file) => parse(fs.readFileSync(path.join(DIST_DIR, file), 'utf8'));
 
-// Maps a same-origin URL to the file in dist/ that serves it ('/' → index.html).
+// Maps a same-origin URL to the file in dist/ that serves it ('/' → index.html, '/name' →
+// name.html).
 function distFileFor(url) {
     let pathname = decodeURIComponent(url.pathname);
     if (pathname.endsWith('/')) pathname += 'index.html';
-    return path.join(DIST_DIR, pathname);
+    const target = path.join(DIST_DIR, pathname);
+    return !path.extname(target) && fs.existsSync(`${target}.html`) ? `${target}.html` : target;
 }
 
 // Every URL a page makes the browser fetch or navigate to, as [attribute, value] pairs.
@@ -109,10 +119,12 @@ function checkDocument(file, doc) {
     }
 }
 
-// The hero backgrounds are preloaded by partials/_hero-preload.ejs and requested again
-// by the image-set() in header.scss. If the two URLs differ, the image is fetched twice.
-// The image-set() is in the extracted stylesheet the page links to.
+// The hero backgrounds are preloaded by partials/_hero-preload.ejs and requested again by the
+// image-set() in header.scss. If the two URLs differ, the image is fetched twice. An offer page
+// preloads only its own hero, the content pages both; index.html redirects and has none.
 function checkHeroPreloads(file, doc) {
+    if (file === 'index.html') return;
+
     const preloaded = doc
         .querySelectorAll('link[rel="preload"][as="image"]')
         .map((link) => link.getAttribute('href'))
@@ -128,11 +140,18 @@ function checkHeroPreloads(file, doc) {
         .join('\n');
     const inImageSet = [...new Set(bundleCss.match(/\/public\/[\w.-]+\.avif/g) || [])].sort();
 
-    if (JSON.stringify(preloaded) !== JSON.stringify(inImageSet)) {
+    const expected = OFFER_PAGES.includes(file)
+        ? [`/public/hero-${path.basename(file, '.html')}.avif`]
+        : inImageSet;
+    if (
+        preloaded.join() !== expected.join() ||
+        !expected.every((url) => inImageSet.includes(url))
+    ) {
         fail(
             file,
-            `preloaded images [${preloaded.join(', ')}] do not match the AVIF entries of ` +
-                `the hero image-set() [${inImageSet.join(', ')}] — update partials/_hero-preload.ejs`,
+            `preloaded images [${preloaded.join(', ')}] should be [${expected.join(', ')}], and the ` +
+                `hero image-set() [${inImageSet.join(', ')}] should contain them — see ` +
+                'partials/_hero-preload.ejs',
         );
     }
 }
@@ -146,7 +165,7 @@ function checkMetadata(file, doc) {
         return;
     }
 
-    const expectedUrl = `${ORIGIN}/${file === 'index.html' ? '' : file}`;
+    const expectedUrl = `${ORIGIN}/${canonicalPath(file)}`;
     const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute('href');
     if (canonical !== expectedUrl)
         fail(file, `canonical is "${canonical}", expected "${expectedUrl}"`);
@@ -168,7 +187,7 @@ function checkMetadata(file, doc) {
 
 function checkJsonLd(file, doc) {
     const blocks = doc.querySelectorAll('script[type="application/ld+json"]');
-    if (file === 'index.html' && blocks.length === 0) fail(file, 'missing its JSON-LD block');
+    if (OFFER_PAGES.includes(file) && blocks.length === 0) fail(file, 'missing its JSON-LD block');
 
     const types = new Set();
     for (const block of blocks) {
@@ -181,7 +200,7 @@ function checkJsonLd(file, doc) {
         }
         for (const node of data['@graph'] || [data]) types.add(node['@type']);
     }
-    if (file === 'index.html') {
+    if (OFFER_PAGES.includes(file)) {
         for (const type of EXPECTED_JSON_LD_TYPES) {
             if (!types.has(type)) fail(file, `JSON-LD has no "${type}" node`);
         }

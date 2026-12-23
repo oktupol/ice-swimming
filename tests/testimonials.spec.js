@@ -7,7 +7,7 @@ test('die Stimmen sind auf dem Handy eine Wischreihe, sonst ein Raster', async (
     page,
     isMobile,
 }) => {
-    await page.goto('/#schwimmtraining');
+    await page.goto('/schwimmtraining');
     const list = page.locator('#schwimmtraining .testimonial-list');
     const overflows = await list.evaluate((el) => el.scrollWidth > el.clientWidth + 1);
     expect(overflows).toBe(isMobile);
@@ -22,7 +22,7 @@ test('die Stimmen sind auf dem Handy eine Wischreihe, sonst ein Raster', async (
 test('die letzte Karte ist per Tastatur erreichbar und öffnet das ganze Zitat', async ({
     page,
 }) => {
-    await page.goto('/#schwimmtraining');
+    await page.goto('/schwimmtraining');
     const card = page.locator('#schwimmtraining .testimonial-card').last();
     await card.focus();
     await expect(card).toBeInViewport({ ratio: 0.9 });

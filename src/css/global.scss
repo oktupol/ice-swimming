@@ -31,10 +31,9 @@ h6 {
   outline-offset: 2px;
 }
 
-// Scroll targets that JS focuses (the mode sections, via
-// SiteState.focusActiveSection) carry tabindex="-1" purely so screen readers
-// follow the mode change. They are not interactive, so outlining the whole
-// section would read as a stray box around half the page.
+// The section offer-switch.js focuses after a switch carries tabindex="-1" purely
+// so screen readers follow the change. It is not interactive, so outlining it
+// would read as a stray box around half the page.
 [tabindex='-1']:focus,
 [tabindex='-1']:focus-visible {
   outline: none;
@@ -81,17 +80,6 @@ picture {
   }
 }
 
-// Set by no-initial-transitions.js while the page applies its initial mode, so
-// loading a page in Eisbaden mode does not animate from the warm defaults.
-.no-transitions {
-  &,
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -106,12 +94,4 @@ body {
   margin: 0;
   padding: 0;
   height: 100%;
-}
-
-body.cold .warm {
-  display: none;
-}
-
-body.warm .cold {
-  display: none;
 }

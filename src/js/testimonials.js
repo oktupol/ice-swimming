@@ -150,4 +150,10 @@ const setupTestimonials = (block) => {
 
 if (supportsPopover) {
     document.querySelectorAll('.testimonials').forEach(setupTestimonials);
+    // Dispatched by offer-switch.js on the section it has just put on the page.
+    document.addEventListener('offershown', (event) => {
+        event.target
+            .querySelectorAll('.testimonials:not(.testimonials-ready)')
+            .forEach(setupTestimonials);
+    });
 }

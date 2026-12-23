@@ -1,0 +1,56 @@
+<%#
+  Structured data of the two offer pages: the person and the site on both, plus the service the
+  page is about. Expects `cold`: true on the Eisbaden page.
+-%>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@graph": [
+                {
+                    "@type": "Person",
+                    "name": "Franziska Partheymüller",
+                    "jobTitle": "Notfallsanitäterin, Heilpraktikerin und Schwimmtrainerin",
+                    "description": "Zweifache Weltmeisterin im Eisschwimmen (50 m Brust), Teamkapitänin der deutschen Nationalmannschaft und Notfallsanitäterin mit über 10 Jahren Erfahrung im Schwimmtraining.",
+                    "url": "https://aqualign.de/",
+                    "sameAs": ["https://www.instagram.com/franziskapartheymueller/"],
+                    "award": [
+                        "IISA 5th World Championship 2023, Samoëns – Gold, 50 m Brust",
+                        "IISA 4th World Championship 2022, Głogów – Gold, 50 m Brust"
+                    ]
+                },
+                {
+                    "@type": "WebSite",
+                    "name": "Aqualign Swim & Ice",
+                    "url": "https://aqualign.de/",
+                    "description": "Schwimmtraining, Eisbaden und Eisschwimmen mit Franziska Partheymüller",
+                    "sameAs": ["https://www.instagram.com/aqualign_swim_ice/"],
+                    "inLanguage": "de-DE"
+                },
+<% if (cold) { %>
+                {
+                    "@type": "Service",
+                    "name": "Workshops Eisbaden & Eisschwimmen",
+                    "description": "Workshops für Eisbaden und Eisschwimmen mit Fokus auf Atemkontrolle, mentale Stärke und sichere Kälteanpassung.",
+                    "provider": {
+                        "@type": "Person",
+                        "name": "Franziska Partheymüller"
+                    },
+                    "areaServed": "DE",
+                    "serviceType": "Eisbaden und Eisschwimmen"
+                }
+<% } else { %>
+                {
+                    "@type": "Service",
+                    "name": "Techniktraining Schwimmen",
+                    "description": "Individuelles Schwimmtraining mit Fokus auf Technik, Wasserlage und Effizienz. Für Kinder und Erwachsene.",
+                    "provider": {
+                        "@type": "Person",
+                        "name": "Franziska Partheymüller"
+                    },
+                    "areaServed": "DE",
+                    "serviceType": "Schwimmtraining"
+                }
+<% } %>
+            ]
+        }
+    </script>

@@ -52,7 +52,7 @@ test('Escape schließt das Menü und gibt den Fokus an den Schalter zurück', as
 });
 
 test('Ein Klick auf einen Link schließt das Menü', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/schwimmtraining');
     await page.locator('label[for="navigation"]').click();
     await links(page).filter({ hasText: 'Eiswasser' }).click();
 

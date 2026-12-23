@@ -1,0 +1,10 @@
+<%#
+  Gives a content page the palette and hero of the offer the reader came from, which
+  offer-switch.js keeps in sessionStorage. Inline and first thing in <body>, so it takes effect
+  before the first paint; the bundle is deferred. Without a stored offer the default applies.
+-%>
+<script>
+    try {
+        if (sessionStorage.getItem('aqualign-mode') === 'eisbaden') document.body.classList.add('cold');
+    } catch (e) { /* storage unavailable */ }
+</script>
