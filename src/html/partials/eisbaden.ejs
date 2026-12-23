@@ -35,9 +35,16 @@
 
     <%- md('../content/eisbaden/ort-und-buchung.md') %>
 
+    <% if (workshops.weekends.length) { %>
     <p class="cta">
         <a href="https://www.terrassenhof.de/angebotearrangements/eisbaden">Wochenend-Workshop über das Hotel buchen</a>
     </p>
+    <% } else { %>
+    <p>
+        Die nächsten Termine stehen bald fest. Schreib mir gern eine
+        <a href="mailto:franziska@aqualign.de">E-Mail</a>, dann sage ich dir Bescheid.
+    </p>
+    <% } %>
 
     <%- md('../content/eisbaden/buchung-tages-workshop.md') %>
 

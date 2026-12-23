@@ -31,6 +31,19 @@ main {
   }
 }
 
+// Notice above the Schwimmtraining copy that no new sessions can be booked for now.
+.availability-note {
+  margin: 1em 0 1.5em;
+  padding: 0.8em 1.1em;
+  border-left: 0.25em solid var(--medium-color);
+  background: #f3f3f3;
+
+  p {
+    margin: 0;
+    text-align: left;
+  }
+}
+
 // Primary action. Eisbaden workshops are booked through the hotel, so this is
 // the one place on the site that hands the visitor onward to actually book.
 .cta {

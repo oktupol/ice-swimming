@@ -6,6 +6,7 @@ const CopyPlugin = require('copy-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const md = require('./src/utils/markdown');
 const { picture } = require('./src/utils/images');
+const workshops = require('./src/utils/workshops');
 
 // Leave /public/* URLs untouched so css-loader doesn't try to resolve them as modules.
 // The hero background AVIF/WebP files are generated into dist/public/ by scripts/generate-images.js
@@ -41,9 +42,13 @@ const htmlPages = fs
     .map(
         (f) =>
             new HtmlWebpackPlugin({
-                templateContent: async ({ md, picture }) =>
-                    ejs.renderFile(path.resolve(htmlDir, f), { md, picture }, { root: htmlDir }),
-                templateParameters: { md, picture },
+                templateContent: async ({ md, picture, workshops }) =>
+                    ejs.renderFile(
+                        path.resolve(htmlDir, f),
+                        { md, picture, workshops },
+                        { root: htmlDir },
+                    ),
+                templateParameters: { md, picture, workshops },
                 filename: path.resolve(__dirname, 'dist', f.replace('.ejs', '.html')),
                 inject: 'head',
                 scriptLoading: 'defer',
