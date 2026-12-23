@@ -31,25 +31,37 @@ blockquote.testimonial {
 }
 
 .testimonial-list {
-  display: grid;
+  // On phones a row to swipe through: stacked, the cards pushed the booking
+  // section two screens down. Keyboard users scroll it by tabbing through the
+  // cards, which are buttons.
+  display: flex;
+  gap: 1em;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  margin: 1.5em 0;
+  // Room for the focus outline, which the scroll container would clip.
+  padding: 5px;
+  scroll-padding: 5px;
+  list-style: none;
+
   // Two columns at most, never more: across four the cards got so narrow that
   // the clamped teaser showed barely a sentence and the whole point of a
   // preview was lost. The upper bound on the track keeps the pair from
   // stretching over the full width of the column on a wide screen.
-  grid-template-columns: minmax(0, 28rem);
-  justify-content: center;
-  gap: 1em;
-  margin: 1.5em 0;
-  padding: 0;
-  list-style: none;
-
   @include medium {
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 28rem));
+    justify-content: center;
+    overflow: visible;
+    padding: 0;
   }
 }
 
 .testimonial-item {
   display: flex;
+  // Narrower than the row, so the next card peeks in and invites swiping.
+  flex: 0 0 min(85%, 28rem);
+  scroll-snap-align: start;
 }
 
 // A section with a single stimme would otherwise have it sit in the left of the
@@ -57,6 +69,7 @@ blockquote.testimonial {
 .testimonial-item:only-child {
   grid-column: 1 / -1;
   justify-self: center;
+  flex-basis: 100%;
   width: min(100%, 28rem);
 }
 
