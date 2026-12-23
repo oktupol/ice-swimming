@@ -161,6 +161,7 @@ old address.
 | `ueber-mich.ejs` | `ueber-mich.html` | "Über mich" — Franziska Partheymüller |
 | `ueber-aqualign.ejs` | `ueber-aqualign.html` | "Über Aqualign" — what the name means |
 | `impressum.ejs` | `impressum.html` | Legal imprint (Impressum) |
+| `datenschutz.ejs` | `datenschutz.html` | Privacy policy (Datenschutzerklärung), linked from the footer — update it when hosting, the mail provider, browser storage or third-party requests change |
 | `404.ejs` | `404.html` | Not-found page served by GitHub Pages; own `<head>`, no `_meta` |
 
 All pages except `index.ejs` and the two offer pages use the `_compact-header` partial. Adding a page is just dropping an `.ejs` into `src/html/` — `webpack.config.js` picks up every file in that directory automatically.

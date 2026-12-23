@@ -10,6 +10,7 @@ const PAGES = [
     ['Über mich', '/ueber-mich'],
     ['Über Aqualign', '/ueber-aqualign'],
     ['Impressum', '/impressum'],
+    ['Datenschutz', '/datenschutz'],
     ['404', '/gibt/es/nicht'],
 ];
 

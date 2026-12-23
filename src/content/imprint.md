@@ -1,6 +1,6 @@
 ## Impressum
 
-### Angaben gemäß §&nbsp;5 TMG
+### Angaben gemäß §&nbsp;5 DDG
 
 Franziska Partheymüller  
 Am Kramerberg 26  
@@ -10,7 +10,7 @@ Am Kramerberg 26
 
 E-Mail: [franziska@aqualign.de](mailto:franziska@aqualign.de)
 
-### Verantwortlich für den Inhalt nach §&nbsp;55 Abs.&nbsp;2 RStV
+### Verantwortlich für den Inhalt nach §&nbsp;18 Abs.&nbsp;2 MStV
 
 Franziska Partheymüller  
 Am Kramerberg 26  
