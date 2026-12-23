@@ -4,20 +4,10 @@
     e-mail). The weekend dates and inclusions are taken from the hotel's offer page
     (https://www.terrassenhof.de/angebotearrangements/eisbaden) — keep them in step with it.
 
-    To add a date, append it to `weekends` (ISO dates, start = Friday) or `dayWorkshops`
-    (start = end). Dates whose last day lies before the *build* date are dropped, so a past
-    workshop disappears with the next deploy — not on its own. With no weekend left, the block
-    says new dates are coming instead; with no single day left, that part is omitted.
+    The dates come from src/utils/workshops.js (how to add one is described there), which has already
+    dropped the past ones. With no weekend left, the block says new dates are coming instead; with
+    no single day left, that part is omitted.
 %><%
-    const weekends = [
-        { start: '2026-10-30', end: '2026-11-01' },
-        { start: '2026-12-18', end: '2026-12-20' },
-    ];
-    const dayWorkshops = [
-        { start: '2026-12-19', end: '2026-12-19' },
-        { start: '2027-01-30', end: '2027-01-30' },
-    ];
-
     const months = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August',
         'September', 'Oktober', 'November', 'Dezember'];
     const weekdaysShort = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
@@ -25,37 +15,33 @@
     const toDate = (iso) => new Date(iso + 'T00:00:00Z');
     const twoDigits = (n) => String(n).padStart(2, '0');
 
-    const today = new Date().toISOString().slice(0, 10);
-    const prepare = (list) => list
-        .filter((t) => t.end >= today)
-        .sort((a, b) => a.start.localeCompare(b.start))
-        .map((t) => {
-            const s = toDate(t.start);
-            const e = toDate(t.end);
-            if (t.start === t.end) {
-                return {
-                    ...t,
-                    days: `${s.getUTCDate()}.`,
-                    month: `${months[s.getUTCMonth()]} ${s.getUTCFullYear()}`,
-                    weekdayRange: weekdays[s.getUTCDay()],
-                    label: `${weekdays[s.getUTCDay()]}, ${s.getUTCDate()}. ${months[s.getUTCMonth()]} ${s.getUTCFullYear()}`,
-                };
-            }
-            const sameMonth = s.getUTCMonth() === e.getUTCMonth();
+    const prepare = (list) => list.map((t) => {
+        const s = toDate(t.start);
+        const e = toDate(t.end);
+        if (t.start === t.end) {
             return {
                 ...t,
-                days: sameMonth
-                    ? `${s.getUTCDate()}.–${e.getUTCDate()}.`
-                    : `${s.getUTCDate()}.${twoDigits(s.getUTCMonth() + 1)}.–${e.getUTCDate()}.${twoDigits(e.getUTCMonth() + 1)}.`,
-                month: sameMonth
-                    ? `${months[s.getUTCMonth()]} ${e.getUTCFullYear()}`
-                    : `${months[s.getUTCMonth()]}/${months[e.getUTCMonth()]} ${e.getUTCFullYear()}`,
-                weekdayRange: `${weekdaysShort[s.getUTCDay()]} – ${weekdaysShort[e.getUTCDay()]}`,
-                label: `${s.getUTCDate()}. ${months[s.getUTCMonth()]} bis ${e.getUTCDate()}. ${months[e.getUTCMonth()]} ${e.getUTCFullYear()}`,
+                days: `${s.getUTCDate()}.`,
+                month: `${months[s.getUTCMonth()]} ${s.getUTCFullYear()}`,
+                weekdayRange: weekdays[s.getUTCDay()],
+                label: `${weekdays[s.getUTCDay()]}, ${s.getUTCDate()}. ${months[s.getUTCMonth()]} ${s.getUTCFullYear()}`,
             };
-        });
-    const upcomingWeekends = prepare(weekends);
-    const upcomingDays = prepare(dayWorkshops);
+        }
+        const sameMonth = s.getUTCMonth() === e.getUTCMonth();
+        return {
+            ...t,
+            days: sameMonth
+                ? `${s.getUTCDate()}.–${e.getUTCDate()}.`
+                : `${s.getUTCDate()}.${twoDigits(s.getUTCMonth() + 1)}.–${e.getUTCDate()}.${twoDigits(e.getUTCMonth() + 1)}.`,
+            month: sameMonth
+                ? `${months[s.getUTCMonth()]} ${e.getUTCFullYear()}`
+                : `${months[s.getUTCMonth()]}/${months[e.getUTCMonth()]} ${e.getUTCFullYear()}`,
+            weekdayRange: `${weekdaysShort[s.getUTCDay()]} – ${weekdaysShort[e.getUTCDay()]}`,
+            label: `${s.getUTCDate()}. ${months[s.getUTCMonth()]} bis ${e.getUTCDate()}. ${months[e.getUTCMonth()]} ${e.getUTCFullYear()}`,
+        };
+    });
+    const upcomingWeekends = prepare(workshops.weekends);
+    const upcomingDays = prepare(workshops.dayWorkshops);
 %>
 <div class="workshop-schedule">
     <p class="workshop-kicker">Wochenend-Workshop am Tegernsee</p>

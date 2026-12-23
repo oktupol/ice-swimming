@@ -1,17 +1,16 @@
-// Scans every page with axe-core for WCAG 2.1 A/AA violations. The landing page is scanned
-// in both modes: each swaps the whole palette, so a colour that passes in one can fail in
-// the other.
+// Scans every page with axe-core for WCAG 2.1 A/AA violations. The two offer
+// pages have different palettes, so a colour that passes on one can fail on the other.
 
 const { test, expect } = require('@playwright/test');
 const { AxeBuilder } = require('@axe-core/playwright');
 
 const PAGES = [
-    ['Startseite (Schwimmtraining)', '/#schwimmtraining'],
-    ['Startseite (Eisbaden)', '/#eisbaden'],
-    ['Über mich', '/about-me.html'],
-    ['Über Aqualign', '/about.html'],
-    ['Impressum', '/imprint.html'],
-    ['Datenschutz', '/privacy.html'],
+    ['Schwimmtraining', '/schwimmtraining'],
+    ['Eiswasser', '/eiswasser'],
+    ['Über mich', '/ueber-mich'],
+    ['Über Aqualign', '/ueber-aqualign'],
+    ['Impressum', '/impressum'],
+    ['Datenschutz', '/datenschutz'],
     ['404', '/gibt/es/nicht'],
 ];
 
@@ -37,7 +36,7 @@ for (const [name, url] of PAGES) {
 
 test('geöffnetes Menü hat keine axe-Verstöße', async ({ page, isMobile }) => {
     test.skip(!isMobile, 'Das Hamburger-Menü gibt es nur unterhalb von 801px.');
-    await page.goto('/');
+    await page.goto('/schwimmtraining');
     await page.locator('label[for="navigation"]').click();
     await expect(page.locator('#navigation-menu')).toBeVisible();
     const { violations } = await scan(page);

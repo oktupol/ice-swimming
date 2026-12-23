@@ -98,8 +98,8 @@ header {
       url('/public/hero-schwimmtraining.webp') type('image/webp') 1x,
       url('/public/hero-schwimmtraining.jpg') type('image/jpeg') 1x
     );
-    opacity: 0;
     transition: opacity 0.3s ease-in-out;
+    opacity: 1;
 
     // A portrait screen shows only a narrow middle band of the landscape photo,
     // which here is the empty water between the two swimmers. Shift it so the
@@ -112,8 +112,8 @@ header {
       background-position: 80% top;
     }
 
-    body.warm & {
-      opacity: 1;
+    body.cold & {
+      opacity: 0;
     }
   }
 
@@ -219,11 +219,11 @@ header {
     width: auto;
     position: absolute;
     margin-top: calc(1em - var(--snowflake-height));
-    opacity: 1;
+    opacity: 0;
     transition: opacity 0.3s ease-in-out;
 
-    body.warm & {
-      opacity: 0;
+    body.cold & {
+      opacity: 1;
     }
   }
 }

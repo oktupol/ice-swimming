@@ -6,6 +6,8 @@ const CopyPlugin = require('copy-webpack-plugin');
 const MiniCssExtractPlugin = require('mini-css-extract-plugin');
 const md = require('./src/utils/markdown');
 const { picture } = require('./src/utils/images');
+const workshops = require('./src/utils/workshops');
+const redirects = require('./src/utils/redirects');
 
 // Leave /public/* URLs untouched so css-loader doesn't try to resolve them as modules.
 // The hero background AVIF/WebP files are generated into dist/public/ by scripts/generate-images.js
@@ -41,14 +43,28 @@ const htmlPages = fs
     .map(
         (f) =>
             new HtmlWebpackPlugin({
-                templateContent: async ({ md, picture }) =>
-                    ejs.renderFile(path.resolve(htmlDir, f), { md, picture }, { root: htmlDir }),
-                templateParameters: { md, picture },
+                templateContent: async ({ md, picture, workshops }) =>
+                    ejs.renderFile(
+                        path.resolve(htmlDir, f),
+                        { md, picture, workshops },
+                        { root: htmlDir },
+                    ),
+                templateParameters: { md, picture, workshops },
                 filename: path.resolve(__dirname, 'dist', f.replace('.ejs', '.html')),
                 inject: 'head',
                 scriptLoading: 'defer',
             }),
     );
+
+const redirectPages = Object.entries(redirects).map(
+    ([from, target]) =>
+        new HtmlWebpackPlugin({
+            templateContent: () =>
+                ejs.renderFile(path.resolve(htmlDir, 'partials/_redirect.ejs'), { target }),
+            filename: path.resolve(__dirname, 'dist', `${from}.html`),
+            inject: false,
+        }),
+);
 
 module.exports = (env, argv) => {
     const isProd = argv.mode !== 'development';
@@ -69,9 +85,19 @@ module.exports = (env, argv) => {
             },
             port: 3000,
             open: false,
+            // GitHub Pages serves /eiswasser from eiswasser.html; do the same here.
+            historyApiFallback: {
+                rewrites: [
+                    {
+                        from: /^\/[\w-]+$/,
+                        to: ({ parsedUrl }) => `${parsedUrl.pathname}.html`,
+                    },
+                ],
+            },
         },
         plugins: [
             ...htmlPages,
+            ...redirectPages,
             // The styles ship as a stylesheet <link> in <head>, which blocks rendering until
             // it has loaded. Injected by the deferred bundle instead (style-loader), a slow
             // connection first painted the page unstyled — the logo at its full natural size.

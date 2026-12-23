@@ -31,10 +31,10 @@ Unternehmen besteht ein Angemessenheitsbeschluss der EU-Kommission
 
 ### Speicherung in deinem Browser
 
-Wenn du zwischen Schwimmtraining und Eiswasser wechselst, merkt sich die Website
-den zuletzt gewählten Bereich im Sitzungsspeicher deines Browsers
-(sessionStorage, Eintrag „aqualign-mode“). So bleibt die Darstellung auf den
-anderen Seiten gleich. Der Eintrag enthält nur den Namen des Bereichs, wird nicht
+Wenn du die Seite Schwimmtraining oder Eiswasser öffnest, merkt sich die Website
+den zuletzt besuchten Bereich im Sitzungsspeicher deines Browsers
+(sessionStorage, Eintrag „aqualign-mode“). So führt dich die Startseite wieder
+dorthin, und die Darstellung auf den anderen Seiten bleibt gleich. Der Eintrag enthält nur den Namen des Bereichs, wird nicht
 an mich übertragen und verschwindet, wenn du den Tab schließt.
 
 Die Speicherung ist für diese Funktion erforderlich und braucht deshalb keine

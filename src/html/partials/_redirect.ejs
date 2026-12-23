@@ -1,0 +1,20 @@
+<%#
+  A former page address leading to the page that replaced it. Expects `target`, the new page's
+  path without slash. Rendered by webpack.config.js for every entry in src/utils/redirects.js.
+  Search engines treat an immediate refresh like a permanent redirect.
+-%>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <title>Diese Seite ist umgezogen &ndash; Aqualign Swim &amp; Ice</title>
+    <meta charset="utf-8">
+    <meta http-equiv="refresh" content="0; url=/<%= target %>">
+    <link rel="canonical" href="https://aqualign.de/<%= target %>">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+<main>
+    <p>Diese Seite ist umgezogen: <a href="/<%= target %>">Weiter zur neuen Adresse</a></p>
+</main>
+</body>
+</html>

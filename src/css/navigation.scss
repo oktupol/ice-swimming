@@ -1,6 +1,6 @@
 @use 'viewports' as *;
 
-header nav {
+header nav:not(.switch) {
   position: absolute;
   left: 0.8em;
   top: 0.8em;
@@ -143,7 +143,7 @@ header nav {
 // corner so the menu is reachable while scrolling; above it a fixed button
 // would sit permanently on top of the page headings.
 @include large {
-  header nav {
+  header nav:not(.switch) {
     position: static;
 
     input[type='checkbox'],
@@ -170,10 +170,10 @@ header nav {
     }
   }
 
-  // On the landing page the mode switch sits right above the links, so the
-  // two mode links would only repeat it. The hamburger menu keeps them: there
+  // On the two offer pages the switch sits right above the links, so the
+  // two offer links would only repeat it. The hamburger menu keeps them: there
   // they stay reachable after scrolling away from the switch.
-  header:has(#switch) nav .mode-link {
+  header:has(.switch) .offer-link {
     display: none;
   }
 }
